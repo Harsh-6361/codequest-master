@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Boot Camp — CodeQuest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root{--bg:#0e0f14;--panel:#141622;--text:#ffffff;--muted:#a6abbd;--acc:#a66bff}
+        *{box-sizing:border-box}
+        html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+        .container{width:min(1100px,92%);margin:0 auto}
+        header{position:sticky;top:0;background:rgba(14,15,20,.8);backdrop-filter:blur(8px);border-bottom:1px solid #1e2130;z-index:10}
+        .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+        .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+        .brand img{width:36px;height:36px;border-radius:8px}
+        .btn{padding:.6rem 1rem;border-radius:10px;border:1px solid #2a2f45;background:#161a29;color:#c8d0e6;text-decoration:none}
+        .btn.acc{background:var(--acc);color:#220a42;border-color:transparent;font-weight:700}
+        .hero{padding:56px 0 20px;background:linear-gradient(180deg,rgba(166,107,255,.15),transparent)}
+        .hero h1{font-size:clamp(26px,4vw,40px);margin:0 0 .4rem}
+        .hero p{color:var(--muted);margin:0}
+        .panel{background:linear-gradient(180deg,#151826,#101320);border:1px solid #20253a;border-radius:16px;padding:20px;margin:20px 0}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        @media (max-width:820px){.grid{grid-template-columns:1fr}}
+        ul{margin:0;padding-left:1.2rem;color:var(--muted)}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav container">
+            <a class="brand" href="../index.html">
+                <img src="https://s6.imgcdn.dev/Yy35JC.jpg" alt="CodeQuest">
+                <span>CODEQUEST</span>
+            </a>
+            <div>
+                <a class="btn" href="../index.html#services">Back to Services</a>
+                <a class="btn acc" href="../index.html#contact">Enquire</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>AI Boot Camp</h1>
+            <p>Demo content: Discover how AI works with simple models and creative projects.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container grid">
+            <div class="neo-card"><div class="neo-card__inner panel">
+                <h3>For Kids</h3>
+                <ul>
+                    <li>Intro to ML concepts</li>
+                    <li>Vision and text mini-projects</li>
+                    <li>Prompting best practices</li>
+                </ul>
+            </div></div>
+            <div class="neo-card"><div class="neo-card__inner panel">
+                <h3>For Teachers</h3>
+                <ul>
+                    <li>Safety and policy guide</li>
+                    <li>Resource and demo kit</li>
+                    <li>Assessment checklists</li>
+                </ul>
+            </div></div>
+        </div>
+        <div class="container neo-card" style="margin-top:20px"><div class="neo-card__inner panel">
+            <h3>What You’ll Learn</h3>
+            <p class="text">Core AI ideas simplified with hands-on, age-appropriate activities.</p>
+        </div></div>
+    </section>
+
+    <footer>
+        <div class="container" style="color:#a6abbd;margin:40px 0 24px;text-align:center">© 2025 CODEQUEST • All Rights Reserved</div>
+    </footer>
+</body>
+</html>
+
+
