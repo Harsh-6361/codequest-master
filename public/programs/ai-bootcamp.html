@@ -3,81 +3,625 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Boot Camp — CodeQuest</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>AI Boot Camp</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
     <style>
-        :root{--bg:#0e0f14;--panel:#141622;--text:#ffffff;--muted:#a6abbd;--acc:#a66bff}
-        *{box-sizing:border-box}
-        html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-        .container{width:min(1100px,92%);margin:0 auto}
-        header{position:sticky;top:0;background:rgba(14,15,20,.8);backdrop-filter:blur(8px);border-bottom:1px solid #1e2130;z-index:10}
-        .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-        .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
-        .brand img{width:36px;height:36px;border-radius:8px}
-        .btn{padding:.6rem 1rem;border-radius:10px;border:1px solid #2a2f45;background:#161a29;color:#c8d0e6;text-decoration:none}
-        .btn.acc{background:var(--acc);color:#220a42;border-color:transparent;font-weight:700}
-        .hero{padding:56px 0 20px;background:linear-gradient(180deg,rgba(166,107,255,.15),transparent)}
-        .hero h1{font-size:clamp(26px,4vw,40px);margin:0 0 .4rem}
-        .hero p{color:var(--muted);margin:0}
-        .panel{background:linear-gradient(180deg,#151826,#101320);border:1px solid #20253a;border-radius:16px;padding:20px;margin:20px 0}
-        .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-        @media (max-width:820px){.grid{grid-template-columns:1fr}}
-        ul{margin:0;padding-left:1.2rem;color:var(--muted)}
+        /* --- Global Setup & Variables --- */
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-medium: #12122b;
+            --text-light: #f0f0f8;
+            --text-muted: #a0a0c0;
+            --accent-primary: #00f0ff; /* Electric Cyan */
+            --accent-secondary: #d000ff; /* Vibrant Magenta */
+            
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Roboto Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        h1, h2, h3, h4, summary {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 4rem 1rem 3rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-medium) 0%, var(--bg-dark) 100%);
+        }
+
+        /* --- Page logo + back button (AI page theme) --- */
+        .page-top {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-logo-img {
+            height: 48px;
+            width: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 6px 18px rgba(0,240,255,0.08);
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            padding: 2px;
+        }
+
+        .site-name {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.4px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 0.5rem;
+            background: transparent;
+            color: var(--accent-primary);
+            border: 1px solid rgba(0,240,255,0.18);
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,240,255,0.06);
+            background: linear-gradient(90deg, rgba(0,240,255,0.06), rgba(208,0,255,0.04));
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block; /* Fix for gradient */
+        }
+
+        .cursor {
+            color: var(--accent-primary);
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* --- Overview Section --- */
+        #overview {
+            margin-top: 2rem;
+        }
+        
+        #overview .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        #overview .overview-item {
+            background: var(--bg-medium);
+            border: 1px solid #2a2a4a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        #overview .overview-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.15);
+        }
+
+        #overview .overview-item h3 {
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Curriculum Section (Accordion) --- */
+        #curriculum {
+            margin-top: 3rem;
+        }
+
+        .curriculum-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .accordion details {
+            background: var(--bg-medium);
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .accordion summary {
+            font-size: 1.4rem;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            outline: none;
+            transition: color 0.2s ease;
+        }
+
+        .accordion summary:hover {
+            color: var(--accent-primary);
+        }
+
+        .accordion details[open] summary {
+            color: var(--accent-secondary);
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        .accordion summary::marker {
+            color: var(--accent-primary);
+        }
+
+        .accordion .details-content {
+            padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+        }
+
+        .accordion ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .accordion li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .accordion li::before {
+            content: '»';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .accordion li strong {
+            color: var(--text-light);
+        }
+
+        /* --- CTA Section --- */
+        #cta {
+            text-align: center;
+            background: var(--bg-medium);
+            padding: 3rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            border: 1px solid #2a2a4a;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            color: #000;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--accent-primary), 0 0 15px var(--accent-secondary);
+        }
+
+        /* ===== Enquiry Modal (scoped to this page) ===== */
+        .enquire-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+
+        .enquire-backdrop.active { display: flex; }
+
+        .enquire-modal {
+            background: linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
+            color: #111;
+            width: 100%;
+            max-width: 640px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .enquire-modal h3 { margin-bottom: 0.5rem; color: #0a0b10; }
+
+        .enquire-form .form-row { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .enquire-form input[type="text"], .enquire-form input[type="email"], .enquire-form textarea, .enquire-form select {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: 8px;
+            border: 1px solid #d6dbe6;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+        }
+
+        .enquire-form textarea { min-height: 120px; resize: vertical; }
+
+        .enquire-actions { display:flex; gap:0.75rem; justify-content:flex-end; margin-top:0.25rem; }
+
+        .enquire-close {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #444;
+        }
+
+        .enquire-submit {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            color: #000;
+            border: none;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #2a2a4a;
+        }
     </style>
 </head>
 <body>
+
     <header>
-        <div class="nav container">
-            <a class="brand" href="../index.html">
-                <img src="https://s6.imgcdn.dev/Yy35JC.jpg" alt="CodeQuest">
-                <span>CODEQUEST</span>
-            </a>
-            <div>
-                <a class="btn" href="../index.html#services">Back to Services</a>
-                <a class="btn acc" href="../index.html#contact">Enquire</a>
+        <!-- Logo on the left, back button on the right (AI themed) -->
+        <div class="container" style="display:flex;align-items:center;gap:1rem;justify-content:space-between;padding-top:1rem;padding-bottom:0.5rem;">
+            <div class="page-top" style="margin:0;">
+                <img src="https://s6.imgcdn.dev/Yy35JC.jpg" alt="CodeQuest Logo" class="page-logo-img">
+                <span class="site-name">CODEQUEST</span>
             </div>
+            <div style="margin-left:auto;">
+                <button class="back-button" id="back-button" aria-label="Go back">← Back</button>
+            </div>
+        </div>
+        <div class="header-content">
+            <h1><span id="type-text"></span><span class="cursor">|</span></h1>
+            <p class="subtitle">A 15-Day Sprint to Discover How AI "Thinks" and Build Smart Mini-Projects</p>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="container">
-            <h1>AI Boot Camp</h1>
-            <p>Demo content: Discover how AI works with simple models and creative projects.</p>
-        </div>
-    </section>
+    <main>
+        <section id="overview">
+            <h2>What You'll Learn in 15 Days</h2>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <h3>🧠 AI Logic</h3>
+                    <p>Understand the core logic of AI, from simple rules to "smart" search.</p>
+                </div>
+                <div class="overview-item">
+                    <h3>🐍 Python Basics</h3>
+                    <p>Learn the fundamental coding skills to build your own simple programs.</p>
+                </div>
+                <div class="overview-item">
+                    <h3>🤖 Smart Bots</h3>
+                    <p>Build mini-projects like chatbots, helper bots, and expert systems.</p>
+                </div>
+                <div class="overview-item">
+                    <h3>⚡ Real-World Tools</h3>
+                    <p>Connect your code to live data and powerful Generative AI (APIs).</p>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <div class="container grid">
-            <div class="neo-card"><div class="neo-card__inner panel">
-                <h3>For Kids</h3>
-                <ul>
-                    <li>Intro to ML concepts</li>
-                    <li>Vision and text mini-projects</li>
-                    <li>Prompting best practices</li>
-                </ul>
-            </div></div>
-            <div class="neo-card"><div class="neo-card__inner panel">
-                <h3>For Teachers</h3>
-                <ul>
-                    <li>Safety and policy guide</li>
-                    <li>Resource and demo kit</li>
-                    <li>Assessment checklists</li>
-                </ul>
-            </div></div>
+        <section id="curriculum">
+            <h2>The 15-Day Sprint</h2>
+            <p class="curriculum-subtitle">Click each week to see the day-by-day plan.</p>
+
+            <div class="accordion">
+                <details>
+                    <summary>Week 1: The AI Explorer (Days 1-5)</summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>Day 1: What is AI?</strong> - Explore the difference between AI and normal programs. (Activity: "Turing Test" games).</li>
+                            <li><strong>Day 2: How AI "Thinks" with Rules</strong> - Learn about rule-based "Expert Systems" and decision trees. (Activity: Design an "Animal Guesser" flowchart).</li>
+                            <li><strong>Day 3: How AI "Finds" Answers</strong> - Discover search algorithms and how a GPS finds the fastest route. (Activity: "A* Pathfinding" visualizer).</li>
+                            <li><strong>Day 4: How AI "Creates"</strong> - Introduction to Generative AI (LLMs and Image Models). (Activity: "Prompt Battle!" competition).</li>
+                            <li><strong>Day 5: The "Human" Side of AI</strong> - Discuss AI ethics, bias, and safety. (Activity: "Real or Fake?" quiz).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Week 2: The AI Builder's Toolkit (Days 6-10)</summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>Day 6: Speaking Python (Part 1)</strong> - Intro to Python! Variables and user input. (Mini-Project: "Mad Libs" generator).</li>
+                            <li><strong>Day 7: Python Logic</strong> - Learn `IF/ELSE` statements. (Mini-Project: "Choose Your Own Adventure" game).</li>
+                            <li><strong>Day 8: Python's "Memory"</strong> - Learn `Lists` and `Dictionaries`. (Mini-Project: "Magic 8-Ball" or "Personal Bot").</li>
+                            <li><strong>Day 9: AI Needs Data</strong> - Intro to the Pandas library to read spreadsheet data. (Activity: "Data Detective" on a fun dataset).</li>
+                            <li><strong>Day 10: Data Mini-Project</strong> - Use Pandas to answer 5 questions about a real dataset (e.g., Pokémon stats, top movies).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details open> <summary>Week 3: The AI Innovator (Days 11-15)</summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>Day 11: Build an "Expert System"</strong> - Combine logic and memory to build a smart bot. (Mini-Project: "Hobby Recommender").</li>
+                            <li><strong>Day 12: AI on the Internet (APIs)</strong> - Learn to "talk" to other programs online. (Mini-Project: Get live weather or a new joke from an API).</li>
+                            <li><strong>Day 13: Connecting to a "Big Brain"</strong> - Use a real Generative AI (like Gemini) with Python. (Mini-Project: "Homework Helper" bot).</li>
+                            <li><strong>Day 14: Final Project - Build Day</strong> - Team up to build a "Personal Smart Dashboard" that combines APIs and AI.</li>
+                            <li><strong>Day 15: Final Project - Demo Day!</strong> - Present your projects, get feedback, and celebrate!</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="cta">
+            <h2>Ready to Build with AI?</h2>
+            <p>No experience needed. Join the 15-day sprint and go from explorer to innovator.</p>
+            <a href="#" class="cta-button" id="open-enquire">Enquire About the AI BootCamp </a>
+        </section>
+        <!-- Enquiry Modal (prefilled for AI Boot Camp) -->
+        <div class="enquire-backdrop" id="enquire-backdrop" aria-hidden="true">
+            <div class="enquire-modal" role="dialog" aria-modal="true" aria-labelledby="enquire-title">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:0.5rem;">
+                    <h3 id="enquire-title">Enquire about AI Boot Camp</h3>
+                    <button class="enquire-close" id="enquire-close" aria-label="Close enquiry form">✕</button>
+                </div>
+                <form class="enquire-form" id="enquire-form" action="https://api.web3forms.com/submit" method="POST">
+                    <!-- Use same Web3Forms access key as the main site -->
+                    <input type="hidden" name="access_key" value="f12d555d-cffd-482e-b30b-68863e7207a6">
+                    <!-- Prefill the subject for backend -->
+                    <input type="hidden" name="enquiry_subject" value="AI Boot Camp">
+
+                    <div class="form-row">
+                        <input type="text" name="name" id="enquire-name" placeholder="Full name" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="email" name="email" id="enquire-email" placeholder="Email address" required>
+                    </div>
+                    <div class="form-row">
+                        <textarea name="message" id="enquire-message" placeholder="Tell us what you'd like to know..." required></textarea>
+                    </div>
+
+                    <div class="enquire-actions">
+                        <button type="button" class="enquire-close" id="enquire-cancel">Cancel</button>
+                        <button type="submit" class="enquire-submit">Submit Enquiry</button>
+                    </div>
+                </form>
+            </div>
         </div>
-        <div class="container neo-card" style="margin-top:20px"><div class="neo-card__inner panel">
-            <h3>What You’ll Learn</h3>
-            <p class="text">Core AI ideas simplified with hands-on, age-appropriate activities.</p>
-        </div></div>
-    </section>
+
+    </main>
 
     <footer>
-        <div class="container" style="color:#a6abbd;margin:40px 0 24px;text-align:center">© 2025 CODEQUEST • All Rights Reserved</div>
+        <p>&copy; 2025 Your Company Name. All rights reserved.</p>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- AI Typing Effect ---
+            const typeTextElement = document.getElementById('type-text');
+            if (typeTextElement) {
+                const textToType = "AI Boot Camp";
+                let index = 0;
+
+                function type() {
+                    if (index < textToType.length) {
+                        typeTextElement.textContent += textToType.charAt(index);
+                        index++;
+                        setTimeout(type, 150); // Speed of typing
+                    }
+                }
+                type(); // Start the typing effect on load
+            }
+
+            // --- Accordion Logic (Only one <details> open at a time) ---
+            const allDetails = document.querySelectorAll('#curriculum details');
+
+            allDetails.forEach(details => {
+                details.addEventListener('toggle', (event) => {
+                    // Check if the <details> element was opened
+                    if (details.open) {
+                        // Close all other <details> elements
+                        allDetails.forEach(d => {
+                            if (d !== details) {
+                                d.open = false;
+                            }
+                        });
+                    }
+                });
+            });
+
+        });
+    </script>
+
+    <script>
+        // Enquiry modal behavior (open / close and accessibility)
+        (function(){
+            const openBtn = document.getElementById('open-enquire');
+            const backdrop = document.getElementById('enquire-backdrop');
+            const closeBtns = document.querySelectorAll('#enquire-close, #enquire-cancel');
+            const nameInput = document.getElementById('enquire-name');
+
+            function openModal(e){
+                e && e.preventDefault();
+                backdrop.classList.add('active');
+                backdrop.setAttribute('aria-hidden','false');
+                // focus first input after a small delay so modal is visible
+                setTimeout(()=> nameInput && nameInput.focus(), 120);
+            }
+
+            function closeModal(){
+                backdrop.classList.remove('active');
+                backdrop.setAttribute('aria-hidden','true');
+            }
+
+            if(openBtn) openBtn.addEventListener('click', openModal);
+
+            closeBtns.forEach(btn => btn && btn.addEventListener('click', closeModal));
+
+            // Close on backdrop click (but not when clicking inside modal)
+            backdrop && backdrop.addEventListener('click', (ev)=>{
+                if(ev.target === backdrop) closeModal();
+            });
+
+            // Close on ESC key
+            document.addEventListener('keydown', (ev)=>{
+                if(ev.key === 'Escape' && backdrop.classList.contains('active')) closeModal();
+            });
+
+            // Back button: go back in history or fallback to homepage
+            const backBtn = document.getElementById('back-button');
+            if(backBtn){
+                backBtn.addEventListener('click', function(e){
+                    e && e.preventDefault();
+                    // Prefer a referrer (where the link came from) when available and same-origin
+                    try{
+                        const ref = document.referrer;
+                        if(ref && new URL(ref).origin === window.location.origin){
+                            window.location.href = ref;
+                            return;
+                        }
+                    }catch(err){ /* ignore and fallback */ }
+
+                    // Fallback to history.back if that's available
+                    try{
+                        if(window.history.length > 1){ window.history.back(); }
+                        else { window.location.href = '../index.html'; }
+                    }catch(err){ window.location.href = '../index.html'; }
+                });
+            }
+            
+            // ===== Submit handler: POST via fetch and show success / error inside modal =====
+            const form = document.getElementById('enquire-form');
+            if(form){
+                // Create result container shown above the form
+                let resultEl = document.getElementById('enquire-result');
+                if(!resultEl){
+                    resultEl = document.createElement('div');
+                    resultEl.id = 'enquire-result';
+                    resultEl.style.marginBottom = '0.75rem';
+                    resultEl.style.minHeight = '1.2rem';
+                    const modal = backdrop.querySelector('.enquire-modal');
+                    modal.insertBefore(resultEl, modal.querySelector('.enquire-form'));
+                }
+
+                const submitBtn = form.querySelector('.enquire-submit');
+
+                form.addEventListener('submit', function(ev){
+                    ev.preventDefault();
+                    // disable submit
+                    if(submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+
+                    // collect form data
+                    const fd = new FormData(form);
+                    const payload = {};
+                    fd.forEach((value, key) => {
+                        // handle multiple values
+                        if (Object.prototype.hasOwnProperty.call(payload, key)) {
+                            if (!Array.isArray(payload[key])) payload[key] = [payload[key]];
+                            payload[key].push(value);
+                        } else {
+                            payload[key] = value;
+                        }
+                    });
+
+                    // POST as JSON to the same endpoint the form points to
+                    fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).then(async (res) => {
+                        let json = {};
+                        try { json = await res.json(); } catch(e) { /* ignore parse errors */ }
+
+                        if (res.ok && (json.success === true || json.success == 'true' || json.message || true)) {
+                            // show thank-you message and hide form
+                            resultEl.innerHTML = '<p style="color: #0a6d2f; font-weight:700;">Thanks! Your enquiry has been submitted. We will get back to you shortly.</p>';
+                            form.style.display = 'none';
+                            // auto-close modal after a short delay
+                            setTimeout(()=>{
+                                closeModal();
+                                // reset form for next time
+                                form.reset();
+                                form.style.display = '';
+                                resultEl.innerHTML = '';
+                            }, 2500);
+                        } else {
+                            // non-OK response
+                            resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Submission failed. Please try again or email us at CodeQuest@zohomail.in</p>';
+                        }
+                    }).catch((err)=>{
+                        console.error('Enquiry submit error', err);
+                        resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Network error. Please try again or email CodeQuest@zohomail.in</p>';
+                    }).finally(()=>{
+                        if(submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Enquiry'; }
+                    });
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
-
-

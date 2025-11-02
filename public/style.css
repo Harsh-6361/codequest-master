@@ -334,6 +334,87 @@ img {
     margin-bottom: 0.5rem;
 }
 
+/* ==================== Tech Adventures Cards ==================== */
+.tech-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid white;
+    box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+    border-radius: 17px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    overflow: hidden;
+}
+
+.tech-card:hover {
+    border: 1px solid var(--primary-color);
+    transform: scale(1.02);
+}
+
+.tech-card:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.tech-card__image {
+    position: relative;
+    height: 160px;
+    margin: -1px;
+    overflow: hidden;
+    border-radius: 17px 17px 0 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.tech-card__content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tech-card__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--title-color);
+    margin-bottom: 0.75rem;
+}
+
+.tech-card__description {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.tech-card__button {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    align-self: center;
+}
+
+.tech-card__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 170, 255, 0.3);
+}
+
+.tech-wide {
+    grid-column: span 2;
+}
+
 /* ==================== Partners Section ==================== */
 .partners__description {
     text-align: center;
@@ -403,12 +484,320 @@ img {
 .team__container {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     padding: 0 1rem;
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 1200px) {
+    .team__container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .team__container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .team__container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* New Team Card Style */
+.team-card {
+    background: #ffffff;
+    width: 100%;
+    height: 300px;
+    padding: 1.5rem 1rem;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0, 170, 255, 0.08);
+    border-radius: 15px;
+    text-align: center;
+    color: var(--title-color);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(135deg, var(--primary-color), #03e0bf);
+    opacity: 0.1;
+    transition: opacity 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 170, 255, 0.15);
+    border-color: #00ffd9;
+}
+
+.team-card:hover:before {
+    opacity: 0.15;
+}
+
+.team-photo-wrapper {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1rem;
+    position: relative;
+    border-radius: 50%;
+    background: white;
+    padding: 3px;
+    box-shadow: 0 4px 12px rgba(0, 170, 255, 0.08);
+}
+
+.team-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid var(--primary-color);
+}
+
+.team-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+/* Specific positioning for team member photos */
+.team-card[data-member="jordan-emmanuel"] .team-photo-img {
+    object-position: center 20%;
+}
+
+.team-card[data-member="shreyas-s"] .team-photo-img {
+    object-position: center 25%
+}
+
+.team-card[data-member="harsh-vardhan"] .team-photo-img {
+    object-position: center 10%;
+}
+
+/* Special styling for Zaid's photo */
+.team__container .reveal:first-child .team-photo-img {
+    height: 100%;
+    object-position: center 20%;
+}
+
+.team-card:hover .team-photo-img {
+    transform: scale(1.05);
+}
+
+.team-name {
+    margin: 0 0 0.25rem 0;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--title-color);
+    line-height: 1.3;
+}
+
+.team-role {
+    font-weight: 400;
+    font-size: 0.813rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.4;
+    padding: 0 0.5rem;
+}
+
+.team-social {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+.team-social:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+.team-social a {
+    position: relative;
+    text-decoration: none;
+    color: var(--primary-color);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: rgba(0, 170, 255, 0.08);
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.team-social a:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+}
+
+.team-social svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.social-tooltip {
+    background: var(--title-color);
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -90%);
+    transition: all 0.2s ease;
+    z-index: 1;
+    color: white;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.social-tooltip:after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    border: solid;
+    border-width: 6px 6px 0 6px;
+    border-color: var(--title-color) transparent transparent transparent;
+    transform: translate(-50%, 100%);
+}
+
+.team-social a:hover .social-tooltip {
+    opacity: 1;
+    transform: translate(-50%, -130%);
+}
+
+/* Add smooth transition for tooltip */
+.social-tooltip {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Match services grid to team grid sizing */
+/* ==================== Services Section ==================== */
 .services__container {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
     padding: 0 1rem;
+}
+
+/* Game-themed Tech Adventure Cards */
+.tech-adventure-card {
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid white;
+    box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 17px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    overflow: hidden;
+    height: 100%;
+}
+
+.tech-adventure-card:hover {
+    border: 1px solid black;
+    transform: scale(1.05);
+}
+
+.tech-adventure-card:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.tech-adventure-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 17px 17px 0 0;
+    position: relative;
+}
+
+.tech-adventure-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tech-adventure-title {
+    color: var(--title-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.tech-adventure-description {
+    color: var(--text-color);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.tech-adventure-button {
+    align-self: center;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.tech-adventure-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 170, 255, 0.3);
+}
+
+.tech-wide {
+    grid-column: span 2;
+}
+
+@media screen and (max-width: 768px) {
+    .tech-wide {
+        grid-column: span 1;
+    }
 }
 
 .team__card {
