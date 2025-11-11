@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Wait for animation to play, then hide
         setTimeout(() => {
             loader.classList.add('loader-hidden');
-        }, 500); // 500ms delay
+        }, 50); // 500ms delay
     });
 
 

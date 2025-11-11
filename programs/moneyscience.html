@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CodeQuest × Science - Coming Soon</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;700&family=Exo+2:wght@600;700&display=swap" rel="stylesheet">
     
     <style>
         /* --- Global Setup & Variables --- */
         :root {
-            /* === SCIENCE THEME === */
-            --bg-dark: #000020; /* Deep Space Blue */
-            --bg-medium: #101030;
-            --text-light: #f0f0f8;
-            --text-muted: #a0a0c0;
-            --accent-primary: #4d94ff; /* Science Blue */
-            --accent-secondary: #da70d6; /* Nebula Orchid */
+            /* THEME: Scientific & 3D */
+            --bg-dark: #F5FAFF; /* Clean Lab White */
+            --bg-medium: #FFFFFF;
+            --text-light: #052G4A; /* Deep Science Blue */
+            --text-muted: #4A658A;
+            --accent-primary: #006CFF; /* Primary Blue */
+            --accent-secondary: #00D4A1; /* Bio Green */
             
-            --font-heading: 'Montserrat', sans-serif;
-            --font-body: 'Roboto Mono', monospace;
+            --font-heading: 'Exo 2', 'Montserrat', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
         }
 
         * {
@@ -43,7 +43,7 @@
 
         h1, h2, h3, h4, summary {
             font-family: var(--font-heading);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         h2 {
@@ -51,108 +51,84 @@
             color: var(--text-light);
             text-align: center;
             margin-bottom: 1.5rem;
-            text-shadow: 0 0 10px rgba(77, 148, 255, 0.3);
         }
 
-        /* --- Header --- */
+        /* --- Header & Nav --- */
         header {
-            padding: 0; /* Modified */
+            padding: 0;
             text-align: center;
-            background: linear-gradient(180deg, var(--bg-medium) 0%, var(--bg-dark) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* Starry background */
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            width: 100%; height: 100%;
-            background-image: 
-                radial-gradient(1px 1px at 20% 30%, #fff, #fff),
-                radial-gradient(1px 1px at 40% 20%, #fff, #fff),
-                radial-gradient(1px 1px at 80% 40%, #fff, #fff),
-                radial-gradient(1px 1px at 65% 60%, #fff, #fff),
-                radial-gradient(1px 1px at 15% 70%, #fff, #fff),
-                radial-gradient(1px 1px at 90% 80%, #fff, #fff);
-            animation: stars 20s linear infinite;
-            opacity: 0.5;
+            background: var(--bg-medium);
+            border-bottom: 1px solid #DDE9F5;
         }
 
-        @keyframes stars {
-            from { transform: translateY(0); }
-            to { transform: translateY(-500px); }
+        .header-content {
+            padding: 4rem 1rem 3rem;
         }
 
-        /* --- Page logo + back button --- */
-        .page-top {
+        .top-bar {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            background: var(--bg-medium);
+            border-bottom: 1px solid #DDE9F5;
         }
-
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
         .page-logo-img {
             height: 48px;
             width: 48px;
             border-radius: 8px;
             object-fit: cover;
-            box-shadow: 0 6px 18px rgba(77, 148, 255, 0.08);
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
             padding: 2px;
         }
-
+        
         .site-name {
             font-family: var(--font-heading);
             font-weight: 800;
             font-size: 1.25rem;
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            background: linear-gradient(90deg, var(--accent-primary), var(--text-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 0.4px;
         }
-
+        
         .back-button {
             display: inline-block;
-            margin-top: 0.5rem;
             background: transparent;
             color: var(--accent-primary);
-            border: 1px solid rgba(77, 148, 255, 0.18);
+            border: 1px solid rgba(0, 108, 255, 0.2);
             padding: 0.5rem 0.9rem;
             border-radius: 8px;
             font-family: var(--font-body);
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.18s ease;
-            text-decoration: none; /* Added */
-        }
-
-        .back-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(77, 148, 255, 0.06);
-            background: linear-gradient(90deg, rgba(77, 148, 255, 0.06), rgba(218, 112, 214, 0.04));
+            text-decoration: none;
         }
         
-        /* New Header Content Wrapper */
-        .header-content {
-            padding: 4rem 1rem 3rem;
-            position: relative; /* Ensure content is above stars */
-            z-index: 2;
-        }
-
-        .container {
-            position: relative; /* Ensure nav is above stars */
-            z-index: 2;
+        .back-button:hover {
+            box-shadow: 0 4px 15px rgba(0, 108, 255, 0.1);
+            background: rgba(0, 108, 255, 0.05);
         }
 
         header h1 {
             font-size: clamp(2.5rem, 8vw, 4rem);
             font-weight: 700;
+            color: var(--text-light);
+        }
+        
+        header h1 span {
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            display: inline-block; /* Fix for gradient */
         }
 
         header .subtitle {
@@ -160,34 +136,59 @@
             color: var(--text-muted);
             max-width: 600px;
             margin: 0.5rem auto 0;
+            font-weight: 500;
         }
 
-        /* --- Coming Soon Section --- */
-        .coming-soon-container {
-            text-align: center;
-            padding: 4rem 1rem;
-            background: var(--bg-medium);
-            border: 1px solid #2a2a4a;
-            border-radius: 8px;
-            margin-top: 2rem;
-        }
-
-        .coming-soon-container h2 {
-            font-size: 2.5rem;
-            color: var(--accent-primary);
-            animation: pulse 2s infinite;
+        /* --- Curriculum Section --- */
+        #curriculum {
+            margin-top: 3rem;
         }
         
-        .coming-soon-container p {
-            font-size: 1.2rem;
+        .phase-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
             color: var(--text-muted);
-            margin-top: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.05); opacity: 0.8; }
-            100% { transform: scale(1); opacity: 1; }
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .subject-card {
+            background: var(--bg-medium);
+            border: 1px solid #DDE9F5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(74, 101, 138, 0.1);
+        }
+        
+        .subject-card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .subject-card:nth-child(2) h3 { color: var(--accent-secondary); }
+        .subject-card:nth-child(3) h3 { color: #FFA500; } /* Orange */
+                
+        .subject-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
         /* --- CTA Section --- */
@@ -197,13 +198,13 @@
             padding: 3rem 1.5rem;
             border-radius: 8px;
             margin-top: 3rem;
-            border: 1px solid #2a2a4a;
+            border: 1px solid #DDE9F5;
         }
 
         .cta-button {
             display: inline-block;
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-            color: #fff; /* Changed for contrast */
+            color: #FFF;
             font-family: var(--font-heading);
             font-size: 1.2rem;
             font-weight: 700;
@@ -216,10 +217,10 @@
 
         .cta-button:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 25px var(--accent-primary), 0 0 15px var(--accent-secondary);
+            box-shadow: 0 10px 25px rgba(0, 108, 255, 0.2), 0 5px 15px rgba(0, 212, 161, 0.2);
         }
 
-        /* ===== Enquiry Modal (scoped to this page) ===== */
+        /* ===== Enquiry Modal ===== */
         .enquire-backdrop {
             position: fixed;
             inset: 0;
@@ -230,9 +231,7 @@
             z-index: 9999;
             padding: 1rem;
         }
-
         .enquire-backdrop.active { display: flex; }
-
         .enquire-modal {
             background: linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
             color: #111;
@@ -242,9 +241,7 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.25);
             padding: 1.25rem 1.5rem;
         }
-
-        .enquire-modal h3 { margin-bottom: 0.5rem; color: #0a0b10; }
-
+        .enquire-modal h3 { margin-bottom: 0.5rem; color: #0a0b10; font-family: var(--font-body); }
         .enquire-form .form-row { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
         .enquire-form input[type="text"], .enquire-form input[type="email"], .enquire-form textarea, .enquire-form select {
             width: 100%;
@@ -254,11 +251,8 @@
             font-family: var(--font-body);
             font-size: 0.95rem;
         }
-
         .enquire-form textarea { min-height: 120px; resize: vertical; }
-
         .enquire-actions { display:flex; gap:0.75rem; justify-content:flex-end; margin-top:0.25rem; }
-
         .enquire-close {
             background: transparent;
             border: none;
@@ -266,10 +260,9 @@
             cursor: pointer;
             color: #444;
         }
-
         .enquire-submit {
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-            color: #fff; /* Changed for contrast */
+            color: #FFF;
             border: none;
             padding: 0.65rem 1rem;
             border-radius: 8px;
@@ -284,42 +277,76 @@
             margin-top: 2rem;
             color: var(--text-muted);
             font-size: 0.9rem;
-            border-top: 1px solid #2a2a4a;
+            border-top: 1px solid #DDE9F5;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <!-- Logo on the left, back button on the right -->
-        <div class="container" style="display:flex;align-items:center;gap:1rem;justify-content:space-between;padding-top:1rem;padding-bottom:0.5rem; max-width: 900px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem;">
-            <div class="page-top" style="margin:0;">
+        <nav class="top-bar">
+            <a href="#" class="logo-area" aria-label="CodeQuest Home">
                 <img src="https://s6.imgcdn.dev/Yy35JC.jpg" alt="CodeQuest Logo" class="page-logo-img">
                 <span class="site-name">CODEQUEST</span>
-            </div>
-            <div style="margin-left:auto;">
-                <button class="back-button" id="back-button" aria-label="Go back">← Back</button>
-            </div>
-        </div>
+            </a>
+            <button class="back-button" id="back-button" aria-label="Go back">← Back</button>
+        </nav>
+        
         <div class="header-content">
-            <h1>CodeQuest × Science</h1>
-            <p class="subtitle">Explore important science topics with 3D models and videos.</p>
+            <h1>CodeQuest <span>×</span> Science</h1>
+            <p class="subtitle">LAUNCHING SOON! Explore Biology, Physics, and Chemistry in interactive 3D.</p>
         </div>
     </header>
 
     <main>
-        <section class="coming-soon-container">
-            <h2>Coming Soon!</h2>
-            <p>Our science program is currently in the lab. Get ready to explore the universe with code!</p>
+        <section id="curriculum">
+            <h2>Our 3-Phase Program</h2>
+            
+            <h4 class="phase-title">Phase 1: The Virtual Lab</h4>
+            <div class="subject-grid">
+                <div class="subject-card">
+                    <h3><span>🧬</span>Biology</h3>
+                    <p>Explore a 3D model of a human cell, see DNA strands twist, and watch how photosynthesis works in a virtual plant.</p>
+                </div>
+                <div class="subject-card">
+                    <h3><span>⚛️</span>Physics</h3>
+                    <p>Play with 3D simulations of gravity, force, and motion. See how circuits light up a bulb or how a lever works.</p>
+                </div>
+                <div class="subject-card">
+                    <h3><span>⚗️</span>Chemistry</h3>
+                    <p>Build 3D models of atoms and molecules. Safely simulate chemical reactions in a virtual beaker.</p>
+                </div>
+            </div>
+            
+            <h4 class="phase-title">Phase 2: The Investigator</h4>
+            <div class="subject-grid">
+                <div class="subject-card">
+                    <h3><span>🔬</span>Bio-Explorer</h3>
+                    <p>Go deeper into the systems of the body. We'll explore 3D models of the heart, lungs, and brain, matching your school's syllabus.</p>
+                </div>
+                 <div class="subject-card">
+                    <h3><span>⚡</span>Phys-Innovator</h3>
+                    <p>Understand complex topics like light waves, sound, and magnetism by interacting with them in 3D and watching helpful videos.</p>
+                </div>
+            </div>
+            
+             <h4 class="phase-title">Phase 3: The Synthesizer</h4>
+            <div class="subject-grid">
+                <div class="subject-card">
+                    <h3><span>🌎</span>Eco-Systems</h3>
+                    <p>Combine all three sciences! Explore a 3D model of an ecosystem and see how biology, chemistry, and physics interact in the real world.</p>
+                </div>
+            </div>
+            
         </section>
 
         <section id="cta">
-            <h2>Ready to Explore?</h2>
-            <p>Be the first to know when this program launches. Send us an enquiry!</p>
+            <h2>See Science in 3D!</h2>
+            <p>This program is launching soon. Be the first to know when enrollment opens!</p>
             <a href="#" class="cta-button" id="open-enquire">Enquire About CodeQuest × Science</a>
         </section>
         
-        <!-- Enquiry Modal (prefilled for CodeQuest × Science) -->
+        <!-- Enquiry Modal -->
         <div class="enquire-backdrop" id="enquire-backdrop" aria-hidden="true">
             <div class="enquire-modal" role="dialog" aria-modal="true" aria-labelledby="enquire-title">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:0.5rem;">
@@ -339,7 +366,6 @@
                     <div class="form-row">
                         <textarea name="message" id="enquire-message" placeholder="Tell us what you'd like to know..." required></textarea>
                     </div>
-
                     <div class="enquire-actions">
                         <button type="button" class="enquire-close" id="enquire-cancel">Cancel</button>
                         <button type="submit" class="enquire-submit">Submit Enquiry</button>
@@ -347,134 +373,104 @@
                 </form>
             </div>
         </div>
-
     </main>
 
     <footer>
-        <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+        <p>&copy; 2025 CODEQUEST. All rights reserved.</p>
     </footer>
 
     <script>
-        // All necessary JS is included below
-        (function(){
-            // --- NO typing effect on this page ---
+        document.addEventListener('DOMContentLoaded', () => {
             
-            // --- Accordion Logic ---
-            const allDetails = document.querySelectorAll('#curriculum details');
-            allDetails.forEach(details => {
-                details.addEventListener('toggle', (event) => {
-                    if (details.open) {
-                        allDetails.forEach(d => {
-                            if (d !== details) {
-                                d.open = false;
-                            }
-                        });
-                    }
-                });
-            });
+            // --- Modal & Back Button JS (Same as AI Page) ---
+            (function(){
+                const openBtn = document.getElementById('open-enquire');
+                const backdrop = document.getElementById('enquire-backdrop');
+                const closeBtns = document.querySelectorAll('#enquire-close, #enquire-cancel');
+                const nameInput = document.getElementById('enquire-name');
 
-            // --- Enquiry modal behavior ---
-            const openBtn = document.getElementById('open-enquire');
-            const backdrop = document.getElementById('enquire-backdrop');
-            const closeBtns = document.querySelectorAll('#enquire-close, #enquire-cancel');
-            const nameInput = document.getElementById('enquire-name');
-
-            function openModal(e){
-                e && e.preventDefault();
-                backdrop.classList.add('active');
-                backdrop.setAttribute('aria-hidden','false');
-                setTimeout(()=> nameInput && nameInput.focus(), 120);
-            }
-
-            function closeModal(){
-                backdrop.classList.remove('active');
-                backdrop.setAttribute('aria-hidden','true');
-            }
-
-            if(openBtn) openBtn.addEventListener('click', openModal);
-            closeBtns.forEach(btn => btn && btn.addEventListener('click', closeModal));
-            backdrop && backdrop.addEventListener('click', (ev)=>{
-                if(ev.target === backdrop) closeModal();
-            });
-            document.addEventListener('keydown', (ev)=>{
-                if(ev.key === 'Escape' && backdrop.classList.contains('active')) closeModal();
-            });
-
-            // --- Back button logic ---
-            const backBtn = document.getElementById('back-button');
-            if(backBtn){
-                backBtn.addEventListener('click', function(e){
+                function openModal(e){
                     e && e.preventDefault();
-                    try{
-                        const ref = document.referrer;
-                        if(ref && new URL(ref).origin === window.location.origin){
-                            window.location.href = ref;
-                            return;
-                        }
-                    }catch(err){ /* fallback */ }
-                    try{
-                        if(window.history.length > 1){ window.history.back(); }
-                        else { window.location.href = '../index.html'; }
-                    }catch(err){ window.location.href = '../index.html'; }
-                });
-            }
-            
-            // --- Form submission handler ---
-            const form = document.getElementById('enquire-form');
-            if(form){
-                let resultEl = document.getElementById('enquire-result');
-                if(!resultEl){
-                    resultEl = document.createElement('div');
-                    resultEl.id = 'enquire-result';
-                    resultEl.style.marginBottom = '0.75rem';
-                    resultEl.style.minHeight = '1.2rem';
-                    const modal = backdrop.querySelector('.enquire-modal');
-                    modal.insertBefore(resultEl, modal.querySelector('.enquire-form'));
+                    if (!backdrop) return;
+                    backdrop.classList.add('active');
+                    backdrop.setAttribute('aria-hidden','false');
+                    setTimeout(()=> nameInput && nameInput.focus(), 120);
                 }
-                const submitBtn = form.querySelector('.enquire-submit');
 
-                form.addEventListener('submit', function(ev){
-                    ev.preventDefault();
-                    if(submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+                function closeModal(){
+                    if (!backdrop) return;
+                    backdrop.classList.remove('active');
+                    backdrop.setAttribute('aria-hidden','true');
+                }
 
-                    const fd = new FormData(form);
-                    const payload = {};
-                    fd.forEach((value, key) => {
-                        if (Object.prototype.hasOwnProperty.call(payload, key)) {
-                            if (!Array.isArray(payload[key])) payload[key] = [payload[key]];
-                            payload[key].push(value);
-                        } else {
-                            payload[key] = value;
-                        }
-                    });
-
-                    fetch(form.action, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    }).then(async (res) => {
-                        let json = {};
-                        try { json = await res.json(); } catch(e) { /* ignore */ }
-                        if (res.ok) {
-                            resultEl.innerHTML = '<p style="color: #0a6d2f; font-weight:700;">Thanks! Your enquiry has been submitted. We will get back to you shortly.</p>';
-                            form.style.display = 'none';
-                            setTimeout(()=>{
-                                closeModal();
-                                form.reset();
-                                form.style.display = '';
-                                resultEl.innerHTML = '';
-                            }, 2500);
-                        } else {
-                            resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Submission failed. Please try again or email us at CodeQuest@zohomail.in</p>';
-                        }
-                    }).catch((err)=>{
-                        resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Network error. Please try again or email CodeQuest@zohomail.in</p>';
-                    }).finally(()=>{
-                        if(submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Enquiry'; }
-                    });
+                if(openBtn) openBtn.addEventListener('click', openModal);
+                closeBtns.forEach(btn => btn && btn.addEventListener('click', closeModal));
+                backdrop && backdrop.addEventListener('click', (ev)=>{
+                    if(ev.target === backdrop) closeModal();
                 });
-            }
-        })();
+                document.addEventListener('keydown', (ev)=>{
+                    if(ev.key === 'Escape' && backdrop && backdrop.classList.contains('active')) closeModal();
+                });
+
+                const backBtn = document.getElementById('back-button');
+                if(backBtn){
+                    backBtn.addEventListener('click', function(e){
+                        e && e.preventDefault();
+                        try {
+                            if(window.history.length > 1){ window.history.back(); }
+                            else { window.location.href = '../index.html'; }
+                        } catch(err){ window.location.href = '../index.html'; }
+                    });
+                }
+                
+                const form = document.getElementById('enquire-form');
+                if(form){
+                    let resultEl = document.getElementById('enquire-result');
+                    if(!resultEl){
+                        resultEl = document.createElement('div');
+                        resultEl.id = 'enquire-result';
+                        resultEl.style.marginBottom = '0.75rem';
+                        resultEl.style.minHeight = '1.2rem';
+                        const modal = backdrop.querySelector('.enquire-modal');
+                        modal.insertBefore(resultEl, modal.querySelector('.enquire-form'));
+                    }
+                    const submitBtn = form.querySelector('.enquire-submit');
+
+                    form.addEventListener('submit', function(ev){
+                        ev.preventDefault();
+                        if(submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+                        const fd = new FormData(form);
+                        const payload = {};
+                        fd.forEach((value, key) => { payload[key] = value; });
+
+                        fetch(form.action, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        }).then(async (res) => {
+                            let json = {};
+                            try { json = await res.json(); } catch(e) {}
+                            if (res.ok) {
+                                resultEl.innerHTML = '<p style="color: #0a6d2f; font-weight:700;">Thanks! We will get back to you shortly.</p>';
+                                form.style.display = 'none';
+                                setTimeout(()=>{
+                                    closeModal();
+                                    form.reset();
+                                    form.style.display = '';
+                                    resultEl.innerHTML = '';
+                                }, 2500);
+                            } else {
+                                resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Submission failed. Please try again.</p>';
+                            }
+                        }).catch((err)=>{
+                            resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Network error. Please try again.</p>';
+                        }).finally(()=>{
+                            if(submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Enquiry'; }
+                        });
+                    });
+                }
+            })();
+        });
     </script>
 </body>
 </html>

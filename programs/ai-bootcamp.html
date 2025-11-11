@@ -84,6 +84,7 @@
             font-weight: 800;
             font-size: 1.25rem;
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 0.4px;
@@ -112,6 +113,7 @@
             font-size: clamp(2.5rem, 8vw, 4rem);
             font-weight: 700;
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline-block; /* Fix for gradient */
@@ -611,11 +613,11 @@
                             }, 2500);
                         } else {
                             // non-OK response
-                            resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Submission failed. Please try again or email us at CodeQuest@zohomail.in</p>';
+                            resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Submission failed. Please try again or email us at CodeQuest@zohomail.in or ccodequest@gmail.com</p>';
                         }
                     }).catch((err)=>{
                         console.error('Enquiry submit error', err);
-                        resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Network error. Please try again or email CodeQuest@zohomail.in</p>';
+                        resultEl.innerHTML = '<p style="color: #b00020; font-weight:600;">Network error. Please try again or email CodeQuest@zohomail.in or ccodequest@gmail.com</p>';
                     }).finally(()=>{
                         if(submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Enquiry'; }
                     });
